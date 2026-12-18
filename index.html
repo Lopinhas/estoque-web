@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Estoque — Lucas Pereira Lopes</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>📦 Controle de Estoque</h1>
+    <p id="status-api" class="status">Conectando à API…</p>
+  </header>
+
+  <main>
+    <section class="cards" aria-label="Resumo do estoque">
+      <div class="card"><span class="numero" id="total-produtos">–</span><span>Produtos</span></div>
+      <div class="card"><span class="numero" id="total-itens">–</span><span>Itens em estoque</span></div>
+      <div class="card alerta"><span class="numero" id="total-alertas">–</span><span>Em nível de reposição</span></div>
+      <div class="card"><span class="numero" id="valor-estoque">–</span><span>Valor em estoque</span></div>
+    </section>
+
+    <section class="painel">
+      <div class="barra">
+        <input type="search" id="busca" placeholder="Buscar por nome ou SKU…" aria-label="Buscar produto">
+        <button id="btn-novo" type="button">+ Novo produto</button>
+      </div>
+
+      <form id="form-produto" hidden>
+        <label>Nome <input name="nome" required placeholder="Ex.: Parafuso sextavado"></label>
+        <label>SKU <input name="sku" required placeholder="Ex.: PAR-001"></label>
+        <label>Quantidade <input name="quantidade" type="number" min="0" value="0" required></label>
+        <label>Estoque mínimo <input name="estoque_minimo" type="number" min="0" value="0" required></label>
+        <label>Preço (R$) <input name="preco" type="number" min="0" step="0.01" value="0" required></label>
+        <div class="acoes">
+          <button type="submit">Salvar</button>
+          <button type="button" id="btn-cancelar" class="secundario">Cancelar</button>
+        </div>
+        <p id="form-erro" class="erro" role="alert"></p>
+      </form>
+
+      <table>
+        <thead>
+          <tr><th>Produto</th><th>SKU</th><th>Qtd.</th><th>Mínimo</th><th>Preço</th><th>Situação</th><th>Ações</th></tr>
+        </thead>
+        <tbody id="lista-produtos">
+          <tr><td colspan="7">Carregando…</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>Projeto de estudo de <a href="https://github.com/Lopinhas">Lucas Pereira Lopes</a> · HTML, CSS e JavaScript puro</footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
